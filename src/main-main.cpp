@@ -14,9 +14,9 @@ const uint8_t num_personal_files = 72;
 const uint8_t public_songs = 10;
 
 #define printt(str, var, dlim) \
-    Serial.print(str); \
+    Serial.print(F(str)); \
     Serial.print(var); \
-    Serial.print(dlim)
+    Serial.print(F(dlim))
 ;
 
 #define SCREEN_WIDTH 128 // OLED display width, in pixels
@@ -26,27 +26,27 @@ const uint8_t public_songs = 10;
 Adafruit_SSD1306 display(SCREEN_WIDTH, SCREEN_HEIGHT, &Wire, -1);
 
 // Desired Song
-int desiredNumber = 255;
+int const desiredNumber = 255;
 
 // Sound Board
-int pins[8] = {12, 11, 10, 9, 8, 7, 6, 5};
+int const pins[8] = {12, 11, 10, 9, 8, 7, 6, 5};
 
 // Read if output is playing (low = playing)
-int isPlayingPin = 4;
-int gndPin = 3;
+static const int isPlayingPin = 4;
+static const int gndPin = 3;
 
 // Encoder Pin
-int encAPin = A3;
-int encBPin = 2;
-int playButton = A6;
+static const int encAPin = A3;
+static const int encBPin = 2;
+static const int playButton = A6;
 
 // LED Pins
-int redPin = A0;
-int greenPin = A1;
-int bluePin = A2;
+static const int redPin = A0;
+static const int greenPin = A1;
+static const int bluePin = A2;
 
 // Toggle Switch
-int togglePin = 13;
+static const int togglePin = 13;
 
 
 // LED Object
@@ -130,6 +130,10 @@ int* arr = createArray(8);
 
 void setup() {
 
+    Serial.begin(115200);
+
+    Serial.println(F("Starting!"));
+
     // Display
     if(!display.begin(SSD1306_SWITCHCAPVCC, 0x3C)) { // Address 0x3D for 128x64
     Serial.println(F("SSD1306 allocation failed"));
@@ -178,7 +182,6 @@ void setup() {
 
     delay(2000);
 
-    Serial.begin(9600);
 
     //Serial.println("Hello world!");
 
@@ -257,9 +260,9 @@ void loop() {
 
     // Heartbeat
     if (pollTime - lastTime > 1000) {
-        // printt("Heartbeat! [", pollTime, " ms]\n");
+        printt("Heartbeat! [", pollTime, " ms]\n");
 
-        //if (pollTime > 20000) { pollTime = 0;}
+        if (pollTime > 20000) { pollTime = 0;}
         lastTime = pollTime;
     }
 
@@ -280,10 +283,10 @@ void displayInfo(STATE* s, EVENT* e) {
     display.setCursor(0, 10);
     switch (*s) {
         case PLAY:
-            display.println("PLAYING"); 
+            display.println(F("PLAYING")); 
             break;
         case STOP:
-            display.println("PAUSED");
+            display.println(F("PAUSED"));
             break;
     }
     
@@ -291,13 +294,13 @@ void displayInfo(STATE* s, EVENT* e) {
     display.setCursor(0, 25);
     switch (*e) {
         case TOGGLE_CHANGE:
-            display.println("TOGGLED MODE"); 
+            display.println(F("TOGGLED MODE")); 
             break;
         case ENC_CHANGE:
-            display.println("ENC CHANGE");
+            display.println(F("ENC CHANGE"));
             break;
         case PRESS:
-            display.println("BUTTON PRESS");
+            display.println(F("BUTTON PRESS"));
             break;
         case IDLE:
             break;
@@ -362,9 +365,9 @@ void handle_event(STATE* state, EVENT* event) {
         printt("State: ", "STOP: ", "\t");
 
         if (*event == PRESS) {
-            printt("Event: ", "Button! Going to Play ", "\n");
+            printt("Event: ", F("Button! Going to Play "), "\n");
 
-            printt("State: ", "PLAY: ", "\t");
+            printt("State: ", F("PLAY: "), "\t");
 
             if (mode == PUBLIC ) {
                 setColor(led, BLUE);
@@ -389,10 +392,10 @@ void handle_event(STATE* state, EVENT* event) {
             *state = PLAY;
         }
         else if (*event == ENC_CHANGE) {
-            printt("Event: ", "Encoder! ", "\n");
+            printt("Event: ", F("Encoder! "), "\n");
         }
         else if (*event == TOGGLE_CHANGE) {
-            printt("Event: ", "Toggle! ", "\n");
+            printt("Event: ", F("Toggle! "), "\n");
         }
     }
     else if (*state == PLAY) {
@@ -403,16 +406,16 @@ void handle_event(STATE* state, EVENT* event) {
         printt("Song: ", 255, "\t");
 
         if (*event == PRESS) {
-            printt("Event: ", "Button! Going to STOP ", "\n");
+            printt("Event: ", F("Button! Going to STOP "), "\n");
 
             *state = STOP;
         }
         else if (*event == ENC_CHANGE) {
-            printt("Event: ", "Encoder! Going to STOP ", "\n");
+            printt("Event: ", F("Encoder! Going to STOP "), "\n");
             *state = STOP;
         }
         else if (*event == TOGGLE_CHANGE) {
-            printt("Event: ", "Toggle! Going to STOP, Resetting Song Position ", "\n");
+            printt("Event: ", F("Toggle! Going to STOP, Resetting Song Position "), "\n");
 
             // Resetting song position
             song_num = 0;
