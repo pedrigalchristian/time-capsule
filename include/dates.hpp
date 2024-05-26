@@ -1,7 +1,7 @@
 // dates.hpp
 #pragma once
 
-const char* const datesArray[] PROGMEM = {
+const char* const datesArray[] = {
 "2023-02-20",
 "2023-03-09",
 "2023-04-02",
