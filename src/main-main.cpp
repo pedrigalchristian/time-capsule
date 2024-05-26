@@ -1,9 +1,7 @@
 #include <Arduino.h>
 #include <Encoder.h>
-#include <SPI.h>
-#include <Wire.h>
-#include <Adafruit_GFX.h>
-#include <Adafruit_SSD1306.h>
+#include "SSD1306Ascii.h"
+#include "SSD1306AsciiAvrI2c.h"
 
 #include <math.h>
 #include <dates.hpp>
@@ -19,14 +17,16 @@ const uint8_t public_songs = 10;
     Serial.print(F(dlim))
 ;
 
-#define SCREEN_WIDTH 128 // OLED display width, in pixels
-#define SCREEN_HEIGHT 64 // OLED display height, in pixels
+// 0X3C+SA0 - 0x3C or 0x3D
+#define I2C_ADDRESS 0x3C
 
-// Declaration for an SSD1306 display connected to I2C (SDA, SCL pins)
-Adafruit_SSD1306 display(SCREEN_WIDTH, SCREEN_HEIGHT, &Wire, -1);
+// Define proper RST_PIN if required.
+#define RST_PIN -1
+
+SSD1306AsciiAvrI2c oled;
 
 // Desired Song
-int const desiredNumber = 255;
+int const desiredNumber = 254;
 
 // Sound Board
 int const pins[8] = {12, 11, 10, 9, 8, 7, 6, 5};
@@ -88,12 +88,12 @@ void handle_event(STATE* s, EVENT* e);
 
 void setSong(int arr[]);
 
-void displayInfo(STATE* s, EVENT* e);
 
 
 // Mode Boolean
 enum MODE : uint8_t { PRIVATE = 0, PUBLIC = 1};
 
+void displayInfo(STATE* s, EVENT* e, MODE* m);
 
 // Initialize Encoder
 Encoder myEnc(encAPin, encBPin);
@@ -134,17 +134,17 @@ void setup() {
 
     Serial.println(F("Starting!"));
 
-    // Display
-    if(!display.begin(SSD1306_SWITCHCAPVCC, 0x3C)) { // Address 0x3D for 128x64
-    Serial.println(F("SSD1306 allocation failed"));
-    for(;;);
-    }
+    #if RST_PIN >= 0
+    oled.begin(&Adafruit128x64, I2C_ADDRESS, RST_PIN);
+    #else // RST_PIN >= 0
+    oled.begin(&Adafruit128x64, I2C_ADDRESS);
+    #endif // RST_PIN >= 0
+    // Call oled.setI2cClock(frequency) to change from the default frequency.
+    oled.setFont(Adafruit5x7);
+
 
     // Init LED Display
-    display.clearDisplay();
-
-    display.setTextSize(1);
-    display.setTextColor(WHITE);
+    oled.clear();
 
     //Colors in RGB
     ORANGE->Red = 255; ORANGE->Green = 127; ORANGE->Blue = 5;
@@ -238,10 +238,15 @@ void loop() {
     if (encoderPos != lastEncoderPos) {
         event = ENC_CHANGE;
 
+        // Song num is a number in circular array between 0 - 55
+
+        // Handle jumps in encoder position
         sub = (encoderPos - lastEncoderPos);
         sign = sub >= 0 ? 1 : -1;
-
         song_num += sign*1;
+
+        song_num = song_num % 256; // Circular array for incrementing
+        if (song_num < 0) song_num = 255; // Circular array for decrementing
 
         lastEncoderPos = encoderPos;
         printt("Song num: ", song_num, "\n");
@@ -250,9 +255,12 @@ void loop() {
         
         printt("Mode: ", mode, "\t");
         // State Machine
-        displayInfo(&state, &event);
-        display.println(song_num);
         handle_event(&state, &event);
+
+        displayInfo(&state, &event, &mode);
+        oled.println(song_num);
+        oled.println(datesArray[song_num - 1]);
+
         event = IDLE;
         lastEvent = event;
     }
@@ -260,7 +268,7 @@ void loop() {
 
     // Heartbeat
     if (pollTime - lastTime > 1000) {
-        printt("Heartbeat! [", pollTime, " ms]\n");
+        // printt("Heartbeat! [", pollTime, " ms]\n");
 
         if (pollTime > 20000) { pollTime = 0;}
         lastTime = pollTime;
@@ -276,38 +284,43 @@ void loop() {
 }
 
 // Display Text
-void displayInfo(STATE* s, EVENT* e) {
-    display.clearDisplay();
+void displayInfo(STATE* s, EVENT* e, MODE* m) {
+    oled.clear();
 
     // Print State
-    display.setCursor(0, 10);
     switch (*s) {
         case PLAY:
-            display.println(F("PLAYING")); 
+            oled.println(F("PLAYING ")); 
             break;
         case STOP:
-            display.println(F("PAUSED"));
+            oled.println(F("PAUSED "));
             break;
     }
     
+    switch (*m) {
+        case PRIVATE:
+            oled.println(F("PRIVATE PLAYLIST!\n"));
+            break;
+        case PUBLIC:
+            oled.println(F("PUBLIC PLAYLIST!\n"));
+            break;
+    }
     // Print State
-    display.setCursor(0, 25);
+    oled.print(F("Event: "));
     switch (*e) {
         case TOGGLE_CHANGE:
-            display.println(F("TOGGLED MODE")); 
+            oled.println(F("TOGGLED MODE")); 
             break;
         case ENC_CHANGE:
-            display.println(F("ENC CHANGE"));
+            oled.println(F("ENC CHANGE"));
             break;
         case PRESS:
-            display.println(F("BUTTON PRESS"));
+            oled.println(F("BUTTON PRESS"));
             break;
         case IDLE:
             break;
     }
 
-    // Display Other Info
-    display.setCursor(0, 50);
 
 }
 
