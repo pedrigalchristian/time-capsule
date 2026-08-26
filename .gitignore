@@ -7,3 +7,35 @@ PublicPlaylist
 EditedVoiceMemos/
 
 *.aup3
+
+# KiCad backup/autosave files
+*.bak
+*.lck
+*.kicad_prl
+*.kicad_sch-bak
+*.kicad_pcb-bak
+*.kicad_pro-bak
+
+# KiCad temporary files
+~*
+*.tmp
+
+# Editor history
+.history/
+
+# Generated fabrication/output files (optional)
+gerbers/
+drill/
+*.gbr
+*.drl
+*.pos
+*.csv
+
+# 3D viewer/cache files
+*.wrl
+*.step
+
+# OS/editor files
+.DS_Store
+Thumbs.db
+.vscode/
