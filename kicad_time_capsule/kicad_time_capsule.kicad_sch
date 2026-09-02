@@ -5729,7 +5729,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Resistor_SMD:R_1206_3216Metric"
 			(at 216.662 107.95 90)
 			(hide yes)
 			(show_name no)
@@ -6651,7 +6651,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Resistor_SMD:R_0201_0603Metric"
 			(at 157.48 75.438 90)
 			(hide yes)
 			(show_name no)
@@ -7074,7 +7074,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Resistor_SMD:R_1206_3216Metric"
 			(at 97.028 58.42 90)
 			(hide yes)
 			(show_name no)
@@ -7580,7 +7580,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Resistor_SMD:R_0201_0603Metric"
 			(at 62.992 58.42 90)
 			(hide yes)
 			(show_name no)
@@ -7995,7 +7995,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Resistor_SMD:R_0201_0603Metric"
 			(at 157.48 67.818 90)
 			(hide yes)
 			(show_name no)
@@ -8397,7 +8397,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Resistor_SMD:R_0201_0603Metric"
 			(at 157.48 83.058 90)
 			(hide yes)
 			(show_name no)
