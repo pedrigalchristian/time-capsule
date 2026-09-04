@@ -1,0 +1,4 @@
+(fp_lib_table
+	(version 7)
+	(lib (name "time_capsule") (type "KiCad") (uri "${KIPRJMOD}/time_capsule.pretty") (options "") (descr ""))
+)

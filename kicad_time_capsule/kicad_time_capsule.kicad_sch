@@ -9042,7 +9042,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "time_capsule:3.7V To 5V Booster"
 			(at 81.28 93.98 0)
 			(hide yes)
 			(show_name no)
