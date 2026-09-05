@@ -4,10 +4,10 @@
 	(generator_version "10.0")
 	(layer "F.Cu")
 	(property "Reference" "REF**"
-		(at 0 -0.5 0)
+		(at 17 17 0)
 		(unlocked yes)
 		(layer "F.SilkS")
-		(uuid "aa4a94d9-b075-4a81-b0d6-029994732297")
+		(uuid "ea63cddb-cbd0-412f-83f5-4ad5fa59ab85")
 		(effects
 			(font
 				(size 1 1)
@@ -16,10 +16,10 @@
 		)
 	)
 	(property "Value" "LiPo_USB_C_Charger"
-		(at 0 1 0)
+		(at 17 21 0)
 		(unlocked yes)
 		(layer "F.Fab")
-		(uuid "e20b0015-6c65-4cfd-a8cc-e0e74d176661")
+		(uuid "58c171d6-7878-49f4-a1aa-0d2dbc1d3593")
 		(effects
 			(font
 				(size 1 1)
@@ -32,7 +32,7 @@
 		(unlocked yes)
 		(layer "F.Fab")
 		(hide yes)
-		(uuid "f7896492-e6b4-4ef0-9ac3-3b63e9bd875a")
+		(uuid "6a170d17-df61-4fd6-a850-24b6409c4aca")
 		(effects
 			(font
 				(size 1 1)
@@ -45,7 +45,7 @@
 		(unlocked yes)
 		(layer "F.Fab")
 		(hide yes)
-		(uuid "0af4ab7a-8928-4bb0-baa7-739479ecd311")
+		(uuid "8cde4b90-826b-4433-89fb-86f88523e53e")
 		(effects
 			(font
 				(size 1 1)
@@ -55,26 +55,269 @@
 	)
 	(attr smd)
 	(duplicate_pad_numbers_are_jumpers no)
-	(fp_rect
-		(start -10 -7)
-		(end 10 9)
+	(fp_line
+		(start 0 0.04)
+		(end 34 0.04)
 		(stroke
-			(width 0.2)
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.SilkS")
+		(uuid "2748d038-a4a3-4a58-a3ab-97be4528c745")
+	)
+	(fp_line
+		(start 0 37.04)
+		(end 0 0.04)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.SilkS")
+		(uuid "681e1201-58c7-48b8-a411-498d1141f178")
+	)
+	(fp_line
+		(start 34 0.04)
+		(end 34 37.04)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.SilkS")
+		(uuid "9caccd93-7c0b-4bec-b36a-fe0ea9d80004")
+	)
+	(fp_line
+		(start 34 37.04)
+		(end 0 37.04)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.SilkS")
+		(uuid "994818dc-63b2-4f90-be68-a303c92621f9")
+	)
+	(fp_rect
+		(start 0 8.5)
+		(end 9 13.5)
+		(stroke
+			(width 0.1)
 			(type default)
 		)
 		(fill no)
-		(layer "F.Cu")
-		(uuid "7ea86eec-3dc9-4e88-ae84-402b618f144a")
+		(layer "F.SilkS")
+		(uuid "847587e1-940e-4965-b688-ad5b84ad18b7")
+	)
+	(fp_rect
+		(start 0 23.5)
+		(end 9 28.5)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(fill no)
+		(layer "F.SilkS")
+		(uuid "73837675-650b-4ef9-91ff-cf4c29a9554c")
+	)
+	(fp_rect
+		(start 22.404341 7.404341)
+		(end 34 15)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(fill no)
+		(layer "F.SilkS")
+		(uuid "ee14c717-48a9-429e-aa5f-a80777458a77")
+	)
+	(fp_rect
+		(start 24.999999 23.404341)
+		(end 34 29)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(fill no)
+		(layer "F.SilkS")
+		(uuid "c5bc036d-9ef2-4395-8e7d-35970325b931")
+	)
+	(fp_text user "JST SYS"
+		(at 2 12 0)
+		(unlocked yes)
+		(layer "F.SilkS")
+		(uuid "beef9b51-3dc4-4640-b250-76fb27ce1a6f")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.1)
+			)
+			(justify left bottom)
+		)
+	)
+	(fp_text user "JST BAT"
+		(at 2 27 0)
+		(unlocked yes)
+		(layer "F.SilkS")
+		(uuid "861e0ae8-3e8d-4a6d-8db8-74f134f9af55")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.1)
+			)
+			(justify left bottom)
+		)
+	)
+	(fp_text user "BAT+"
+		(at 13 26 0)
+		(unlocked yes)
+		(layer "F.SilkS")
+		(uuid "b040fe4f-0f1f-49c9-9fff-45883e2309c1")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.1)
+			)
+			(justify left bottom)
+		)
+	)
+	(fp_text user "BAT-"
+		(at 13 28 0)
+		(unlocked yes)
+		(layer "F.SilkS")
+		(uuid "cd0eb5dc-3230-4030-9b68-a875c40ef7e4")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.1)
+			)
+			(justify left bottom)
+		)
+	)
+	(fp_text user "PWR+"
+		(at 14 11 0)
+		(unlocked yes)
+		(layer "F.SilkS")
+		(uuid "3d920ea6-b6dc-42a7-b373-312066b3962a")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.1)
+			)
+			(justify left bottom)
+		)
+	)
+	(fp_text user "PWR-"
+		(at 14 13 0)
+		(unlocked yes)
+		(layer "F.SilkS")
+		(uuid "a2c5d5f1-81ea-46b0-9a7b-03eb34e264d0")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.1)
+			)
+			(justify left bottom)
+		)
+	)
+	(fp_text user "Barrel Jack"
+		(at 24 12 0)
+		(unlocked yes)
+		(layer "F.SilkS")
+		(uuid "3ff2bd0f-8ea0-43de-985f-9d488954b3ec")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.1)
+			)
+			(justify left bottom)
+		)
+	)
+	(fp_text user "USB C"
+		(at 27 27 0)
+		(unlocked yes)
+		(layer "F.SilkS")
+		(uuid "c9c1b337-79d8-41cf-a330-c1cb49376266")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.1)
+			)
+			(justify left bottom)
+		)
 	)
 	(fp_text user "${REFERENCE}"
-		(at 0 2.5 0)
+		(at 17 19 0)
 		(unlocked yes)
 		(layer "F.Fab")
-		(uuid "f2f053ed-9ce8-4588-b6f8-8b1fd194a08f")
+		(uuid "609b70ac-40b4-4d23-819a-dd5c28b07e48")
 		(effects
 			(font
 				(size 1 1)
 				(thickness 0.15)
+			)
+		)
+	)
+	(pad "1" thru_hole circle
+		(at 12 25.04)
+		(size 1.27 1.27)
+		(drill 0.8)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(thermal_bridge_angle 90)
+		(uuid "7ed86053-15f0-4b9b-90ae-41ad6798055a")
+	)
+	(pad "2" thru_hole circle
+		(at 12 27.586)
+		(size 1.27 1.27)
+		(drill 0.8)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(thermal_bridge_angle 90)
+		(uuid "4c587cba-d3dc-4889-aa9c-818e66c4bff0")
+	)
+	(pad "3" thru_hole circle
+		(at 12 10.04)
+		(size 1.27 1.27)
+		(drill 0.8)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(thermal_bridge_angle 90)
+		(uuid "63e0f533-3be8-4f2f-8062-7fa27f5c9181")
+	)
+	(pad "4" thru_hole circle
+		(at 12 12.58)
+		(size 1.27 1.27)
+		(drill 0.8)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(thermal_bridge_angle 90)
+		(uuid "cefe9bd2-ba9f-48be-ba12-00ba0108df23")
+	)
+	(zone
+		(layer "F.SilkS")
+		(uuid "c07b4711-9163-406c-8244-209748bf7b09")
+		(hatch edge 0.5)
+		(connect_pads
+			(clearance 0)
+		)
+		(min_thickness 0.25)
+		(keepout
+			(tracks allowed)
+			(vias allowed)
+			(pads not_allowed)
+			(copperpour allowed)
+			(footprints not_allowed)
+		)
+		(placement
+			(enabled no)
+			(sheetname "")
+		)
+		(fill
+			(thermal_gap 0.5)
+			(thermal_bridge_width 0.5)
+			(island_removal_mode 0)
+		)
+		(polygon
+			(pts
+				(xy 0 0.04) (xy 34 0.04) (xy 34 37.04) (xy 0 37.04)
 			)
 		)
 	)

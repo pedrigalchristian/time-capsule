@@ -1,0 +1,141 @@
+(footprint "4 Ohm 3 Watt Speaker"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(property "Reference" "REF**"
+		(at 0 -0.5 0)
+		(unlocked yes)
+		(layer "F.SilkS")
+		(uuid "87f49ea2-4eba-4844-ac2b-ad98103232a5")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.1)
+			)
+		)
+	)
+	(property "Value" "4 Ohm 3 Watt Speaker"
+		(at 0 1 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(uuid "51f3a82e-3d0a-44c1-8829-7ba61d3c5a56")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "cc25ec1b-ac7b-4d74-b04d-943f0ba7655a")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "b2a91117-f294-42a6-b82b-f4c432fdd19c")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr smd)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_line
+		(start -35 -15.5)
+		(end 35 -15.5)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.SilkS")
+		(uuid "81faaf3d-d8cd-4fb6-8e32-c91d6a3322d8")
+	)
+	(fp_line
+		(start -35 15.5)
+		(end -35 -15.5)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.SilkS")
+		(uuid "b96d4e9c-996e-47e0-8f8f-3b4c440abe77")
+	)
+	(fp_line
+		(start 35 -15.5)
+		(end 35 15.5)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.SilkS")
+		(uuid "c87b8857-6249-48e5-8bb0-44de08b2553e")
+	)
+	(fp_line
+		(start 35 15.5)
+		(end -35 15.5)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.SilkS")
+		(uuid "8d85ee8f-5418-494f-8cb9-73134f816985")
+	)
+	(fp_text user "${REFERENCE}"
+		(at 0 2.5 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(uuid "713363aa-8a6a-4eff-8ff2-943e1141146b")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(zone
+		(layer "F.SilkS")
+		(uuid "71c60a44-5dca-4af0-bbe5-4d36ae58ddc5")
+		(hatch edge 0.5)
+		(connect_pads
+			(clearance 0)
+		)
+		(min_thickness 0.25)
+		(keepout
+			(tracks allowed)
+			(vias allowed)
+			(pads not_allowed)
+			(copperpour allowed)
+			(footprints not_allowed)
+		)
+		(placement
+			(enabled no)
+			(sheetname "")
+		)
+		(fill
+			(thermal_gap 0.5)
+			(thermal_bridge_width 0.5)
+			(island_removal_mode 0)
+		)
+		(polygon
+			(pts
+				(xy -35 -15.5) (xy 35 -15.5) (xy 35 15.5) (xy -35 15.5)
+			)
+		)
+	)
+	(embedded_fonts no)
+)
