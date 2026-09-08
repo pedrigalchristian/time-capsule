@@ -39,3 +39,6 @@ drill/
 .DS_Store
 Thumbs.db
 .vscode/
+
+# Zip Files
+*.zip
