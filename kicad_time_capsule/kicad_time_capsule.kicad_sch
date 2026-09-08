@@ -6501,7 +6501,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Display:ER_OLEDM0.91_1x-I2C"
+		(property "Footprint" "time_capsule:SSD1306"
 			(at 30.226 184.15 0)
 			(hide yes)
 			(show_name no)
