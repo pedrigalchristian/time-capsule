@@ -1,0 +1,93 @@
+#include "state_machine.h"
+
+State::State(stateType type) : type(type) {}
+
+State::State(stateType type, std::string name) : type(type), name(name) {};
+
+Mode::Mode(modeType type) : type(type) {}
+
+Mode::Mode(modeType type, std::string name) : type(type), name(name) {};
+
+void StateMachine::updateState()
+{
+/*
+Algorithm: Based on the current state and the requested state
+1. If current state can progress to next state
+2. LATER: If any components are all good!
+*/
+switch(StateMachine::currentState) {
+
+    case stateType::STOP:
+
+        // Run Stop Implementation
+        Stopped();
+
+        // LATER: Add check if no components are failed
+        if (requestedState == stateType::RESETTING) {
+            currentState = stateType::RESETTING;
+        }
+        break;
+
+    case stateType::RESETTING:
+
+        // Run Resetting Implementation
+        Resetting(); 
+
+        if (_TaskComplete){
+            currentState = stateType::READY;
+        }
+        break;
+
+    case stateType::READY:
+
+        // Run Idle Implementation
+        Ready();
+
+        // TODO: Add check if no components are failed
+        if (requestedState == stateType::STARTING) {
+            currentState = stateType::STARTING;
+        }
+        break;
+
+    case stateType::STARTING:
+
+        // Run Starting Implementation
+        Starting(); 
+
+        if (_TaskComplete){
+            currentState = stateType::EXECUTE;
+        }
+        break;
+
+    case stateType::EXECUTE:
+
+        // Run Execute Implementation
+        Execute(); 
+        break;
+}
+}
+
+void StateMachine::changeState(stateType state){
+    StateMachine::requestedState = state;
+}
+
+void StateMachine::Stopped(){
+    changeState(stateType::RESETTING);
+}
+
+void StateMachine::Resetting(){
+    StateMachine::_TaskComplete = true;
+}
+void StateMachine::Ready(){
+    changeState(stateType::STARTING);
+}
+
+void StateMachine::Starting(){
+    StateMachine::_TaskComplete = true;
+}
+
+void StateMachine::CyclicLogic()
+{
+    updateState();
+}
+
