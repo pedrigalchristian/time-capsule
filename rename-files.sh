@@ -1,4 +1,8 @@
 #!/usr/bin/env bash
+#
+# Rename every file in NotOrderedByDate/ to 00001.m4a, 00002.m4a, ... in
+# order of modification time (oldest first), so the sound board's track
+# numbers follow the recording dates. Renames in place.
 
 declare relative_path="NotOrderedByDate"
 

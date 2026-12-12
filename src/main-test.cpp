@@ -1,3 +1,8 @@
+/**
+ * @file main-test.cpp
+ * @brief Empty sketch that checks the display, encoder, and dates.hpp headers
+ *        compile together (PlatformIO env: test).
+ */
 #include <Arduino.h>
 #include <Encoder.h>
 #include <SPI.h>

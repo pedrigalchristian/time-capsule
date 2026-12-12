@@ -1,3 +1,10 @@
+/**
+ * @file main-oled-display.cpp
+ * @brief Show "Hello, world!" and a date on the SSD1306 OLED with the
+ *        Adafruit library (PlatformIO env: oled-display).
+ *
+ * Based on a Random Nerd Tutorials example.
+ */
 /*********
   Rui Santos
   Complete project details at https://randomnerdtutorials.com  

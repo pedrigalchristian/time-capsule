@@ -1,3 +1,11 @@
+/**
+ * @file main-encoder.cpp
+ * @brief Read a rotary encoder and its push button without a library
+ *        (PlatformIO env: encoder).
+ *
+ * Counts steps by watching channel A for changes and comparing it with
+ * channel B to get the direction. Prints the pin states and count.
+ */
 #include <Arduino.h>
 // Absolute Encoder and Button Press from Encoder
 //
@@ -5,6 +13,7 @@
 // Date: 05/10/2024
 // Version: 0.0.1
 
+/// Print a label, a value, and a delimiter on one Serial line.
 #define printt(str, var, dlim) \
     Serial.print(str); \
     Serial.print(var); \
@@ -33,6 +42,7 @@ Encoder_t enc = (Encoder_t)malloc(sizeof(Encoder));
 uint16_t lastAState = 0;
 
 
+/** @brief Assign and configure the encoder pins and take the first reading. */
 void setup() {
     enc->buttonPin = A2;
     enc->inputAPin = A0;
@@ -53,6 +63,7 @@ void setup() {
 
 }
 
+/** @brief Update the count when channel A changes, then print the state. */
 void loop() {
     // Read Pins
     uint16_t isPressed = !Arduino_h::digitalRead(enc->buttonPin);

@@ -1,9 +1,14 @@
+/**
+ * @file state_node.h
+ * @brief A named state, compared by name (copied from 3d-pacman).
+ */
 #pragma once
 #ifndef STATE_NODE
 #define STATE_NODE
 #include <StandardCplusplus.h>
 #include <string>
 
+/** @brief A state identified by its name. */
 class StateNode 
 {
     private:

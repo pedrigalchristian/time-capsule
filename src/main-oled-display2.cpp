@@ -1,3 +1,11 @@
+/**
+ * @file main-oled-display2.cpp
+ * @brief Show test text on the SSD1306 OLED with the lighter SSD1306Ascii
+ *        library (PlatformIO env: oled-display2).
+ *
+ * Based on the library's AvrI2c example. Uses far less RAM than the
+ * Adafruit version, which is why main-main.cpp uses this library.
+ */
 // Simple I2C test for ebay 128x64 oled.
 // Use smaller faster AvrI2c class in place of Wire.
 // Edit AVRI2C_FASTMODE in SSD1306Ascii.h to change the default I2C frequency.

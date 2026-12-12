@@ -1,3 +1,10 @@
+/**
+ * @file main-encoder2.cpp
+ * @brief Print the rotary encoder position using the PJRC Encoder
+ *        library (PlatformIO env: encoder2).
+ *
+ * Based on the library's public-domain Basic example.
+ */
 #include <Arduino.h>
 #include <Encoder.h>
 

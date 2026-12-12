@@ -1,3 +1,16 @@
+/**
+ * @file state_machine.h
+ * @brief PackML-style state machine used as the base for subsystems.
+ *
+ * States run STOP -> RESETTING -> READY -> STARTING -> EXECUTE. Each state
+ * has a virtual hook that subclasses override; the default hooks advance
+ * straight through to EXECUTE.
+ *
+ * @warning Initialize() is declared but not defined yet, so linking fails
+ *          until an implementation is added.
+ *
+ * @author Christian Pedrigal
+ */
 #pragma once
 #ifndef STATE_MACHINE
 #define STATE_MACHINE
@@ -6,6 +19,7 @@
 #include <string>
 #include "cyclicfb.h"
 
+/** @brief Operating modes (placeholders). */
 enum class modeType {
     Mode1,
     Mode2,
@@ -13,6 +27,7 @@ enum class modeType {
     Mode4
 };
 
+/** @brief Lifecycle states, in the order they are entered. */
 enum class stateType {
     STOP,
     RESETTING,
@@ -21,6 +36,7 @@ enum class stateType {
     EXECUTE
 };
 
+/** @brief A mode with an optional display name. */
 class Mode 
 {
     private:
@@ -35,6 +51,7 @@ class Mode
         std::string name;
 };
 
+/** @brief A state with an optional display name. */
 class State 
 {
     public:
@@ -48,6 +65,12 @@ class State
         std::string name;
 };
 
+/**
+ * @brief Cyclic state machine with one overridable hook per state.
+ *
+ * Call changeState() to request a transition; the transition happens on a
+ * later CyclicLogic() call once the current state allows it.
+ */
 class StateMachine : public CyclicFB
 {
     private:
@@ -63,16 +86,23 @@ class StateMachine : public CyclicFB
         stateType requestedState = stateType::STOP;
 
         // Other
+        /** @brief Run the current state's hook and move on if allowed. */
         void updateState();
         
     protected:
 
+        /// Set by RESETTING/STARTING hooks when their work is finished.
         bool _TaskComplete = false;
 
+        /** @brief STOP hook; default requests RESETTING. */
         virtual void Stopped();
+        /** @brief RESETTING hook; default finishes immediately. */
         virtual void Resetting();
+        /** @brief READY hook; default requests STARTING. */
         virtual void Ready();
+        /** @brief STARTING hook; default finishes immediately. */
         virtual void Starting();
+        /** @brief EXECUTE hook; the machine's main work. */
         virtual void Execute();
 
     public:
@@ -83,6 +113,7 @@ class StateMachine : public CyclicFB
         bool initComplete = false;
 
         // Change State
+        /** @brief Request a transition to `state`. */
         void changeState(stateType state);
 
         // Override

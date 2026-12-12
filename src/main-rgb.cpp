@@ -1,3 +1,8 @@
+/**
+ * @file main-rgb.cpp
+ * @brief Cycle the RGB LED through red, green, blue, white, and purple
+ *        (PlatformIO env: rgb).
+ */
 #include <Arduino.h>
 
 int redPin= A0;
@@ -25,6 +30,9 @@ void loop() {
   delay(1000);
 }
 
+/**
+ * @brief Write PWM values (0-255) to the red, green, and blue pins.
+ */
 void setColor(int redValue, int greenValue, int blueValue) {
   analogWrite(redPin, redValue);
   analogWrite(greenPin, greenValue);
