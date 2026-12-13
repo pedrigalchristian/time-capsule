@@ -1,3 +1,13 @@
+/**
+ * @file main-main2.cpp
+ * @brief Earlier time capsule firmware without the OLED display
+ *        (PlatformIO env: main2).
+ *
+ * Same encoder, button, toggle, RGB LED, and sound-board state machine as
+ * main-main.cpp, with status reported only over Serial.
+ *
+ * @author Christian Pedrigal
+ */
 #include <Arduino.h>
 #include <Encoder.h>
 #include <math.h>
@@ -6,6 +16,7 @@
 const int8_t num_personal_files = 72;
 const int8_t public_songs = 10;
 
+/// Print a label, a value, and a delimiter on one Serial line.
 #define printt(str, var, dlim) \
     Serial.print(str); \
     Serial.print(var); \
@@ -115,6 +126,10 @@ int* arr = createArray(8);
 
 
 
+/**
+ * @brief Configure all pins, define the LED colors, select silence on the
+ *        sound board, and read the starting playlist mode.
+ */
 void setup() {
 
 
@@ -176,6 +191,10 @@ void setup() {
 
 }
 
+/**
+ * @brief Poll the button, toggle, and encoder; turn changes into events and
+ *        pass them to handle_event().
+ */
 void loop() {
 
     // Read Reactive Variables
@@ -254,6 +273,11 @@ void loop() {
 }
 
 
+/**
+ * @brief Allocate an int array on the heap.
+ * @param size Number of elements
+ * @return Pointer to the new (uninitialized) array
+ */
 // create Array
 int* createArray(int size) {
 
@@ -262,11 +286,21 @@ int* createArray(int size) {
     return newArray;
 }
 
+/**
+ * @brief Number of bits needed to write `n` in binary.
+ */
 // get Size
 uint32_t getSize(int n) {
     return floor(log(n)/log(2)) + 1;
 }
 
+/**
+ * @brief Write the low `size` bits of `n` into `binaryNum`, least
+ *        significant bit first.
+ * @param n Number to convert
+ * @param binaryNum Output array of 0/1 values (at least `size` long)
+ * @param size Number of bits to write
+ */
 // function to convert decimal to binary 
 void decToBinary(int n, int binaryNum[], uint32_t size) 
 {   
@@ -279,6 +313,11 @@ void decToBinary(int n, int binaryNum[], uint32_t size)
 
 } 
 
+/**
+ * @brief Drive the RGB LED to a color and print the values.
+ * @param light LED pin set
+ * @param color Red, green, and blue values (0-255)
+ */
 // setColor
 void setColor(RgbLight_t light, Rgb_t color) {
     analogWrite(light->RedPin, color->Red);
@@ -290,6 +329,14 @@ void setColor(RgbLight_t light, Rgb_t color) {
     printt("B: ", color->Blue, "\n");
 }
 
+/**
+ * @brief Select a track on the sound board.
+ *
+ * Writes each bit to one of the eight trigger pins (inverted, because the
+ * inputs are active low).
+ *
+ * @param arr Track number in binary, least significant bit first
+ */
 void setSong(int arr[])
 {
     for (int i = 0; i < 8; i++) {
@@ -301,6 +348,17 @@ void setSong(int arr[])
     }
 }
 
+/**
+ * @brief Advance the play/stop state machine for one input event.
+ *
+ * From STOP, a button press starts playback: public mode sets the LED blue;
+ * private mode sets it white and selects the chosen recording. From PLAY,
+ * any event stops playback (track 255 = silence) and sets the LED red; a
+ * mode toggle also resets the track number.
+ *
+ * @param state Current state, updated in place
+ * @param event Event to handle
+ */
 void handle_event(STATE* state, EVENT* event) {
 
     if (*state == STOP) {

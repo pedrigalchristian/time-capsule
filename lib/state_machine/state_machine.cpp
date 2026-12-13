@@ -1,3 +1,7 @@
+/**
+ * @file state_machine.cpp
+ * @brief Implementation of Mode, State, and StateMachine.
+ */
 #include "state_machine.h"
 
 State::State(stateType type) : type(type) {}

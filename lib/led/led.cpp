@@ -1,5 +1,10 @@
+/**
+ * @file led.cpp
+ * @brief COLOR_MAP contents and Led implementation.
+ */
 #include "led.h"
 
+/** @brief Build the table behind COLOR_MAP. */
 static std::map<Color, Rgb> createColorMap() {
     std::map<Color, Rgb> colors;
 

@@ -1,3 +1,11 @@
+/**
+ * @file main-hello.cpp
+ * @brief Set up the sound-board pins and print "Hello World" every 500 ms
+ *        (PlatformIO env: hello).
+ *
+ * Also holds the first draft of the decimal-to-binary helpers used in
+ * main-main.cpp.
+ */
 #include <Arduino.h>
 #include <math.h>
 
@@ -26,6 +34,7 @@ void loop() {
     delay(500);
 }
 
+/** @brief Allocate an int array on the heap. */
 // create Array
 int* createArray(int size) {
 
@@ -34,12 +43,14 @@ int* createArray(int size) {
     return newArray;
 }
 
+/** @brief Number of bits needed to write `n` in binary. */
 // get Size
 uint32_t getSize(int n) {
     return floor(log(n)/log(2)) + 1;
 }
 
 // from 0 to n in decimal
+/** @brief Decimal-to-binary conversion (body is commented out). */
 // function to convert decimal to binary 
 void decToBinary(int n, int binaryNum[], uint32_t size) 
 {   

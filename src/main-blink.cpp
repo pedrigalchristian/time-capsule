@@ -1,3 +1,9 @@
+/**
+ * @file main-blink.cpp
+ * @brief Blink the built-in LED once per second (PlatformIO env: blink).
+ *
+ * Standard Arduino example, used to check the board and upload setup.
+ */
 #include <Arduino.h>
 
 // the setup function runs once when you press reset or power the board

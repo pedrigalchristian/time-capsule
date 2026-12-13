@@ -1,3 +1,10 @@
+/**
+ * @file main-test-pins.cpp
+ * @brief Print the digital state of pin A5 every 50 ms
+ *        (PlatformIO env: test-pins).
+ *
+ * Used to check the play button wiring.
+ */
 #include <Arduino.h>
 
 

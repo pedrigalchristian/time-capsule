@@ -1,6 +1,9 @@
 #!/usr/bin/env bash
 # 
 # Modified from ChatGPT
+#
+# Print the creation date (YYYY-MM-DD) of every file in NotOrderedByDate/.
+# The output is used to build include/dates.hpp. Uses macOS (BSD) stat.
 
 # Specify the directory containing the files
 directory="NotOrderedByDate"

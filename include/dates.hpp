@@ -1,4 +1,11 @@
 // dates.hpp
+/**
+ * @file dates.hpp
+ * @brief Recording date of each private-playlist track.
+ *
+ * Entry i is the date of track i + 1 (files are numbered from 00001 in date
+ * order by rename-files.sh). Generated with get-creation-dates.sh.
+ */
 #pragma once
 
 const char* const datesArray[] = {

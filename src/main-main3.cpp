@@ -1,3 +1,13 @@
+/**
+ * @file main-main3.cpp
+ * @brief Work in progress: rebuilding the time capsule firmware on the
+ *        component/subsystem libraries (PlatformIO env: main3).
+ *
+ * Currently only opens Serial; the logic from main-main.cpp is kept below,
+ * commented out, while it is moved into the new libraries.
+ *
+ * @author Christian Pedrigal
+ */
 #include <Arduino.h>
 #include <Encoder.h>
 #include "SSD1306Ascii.h"
@@ -49,6 +59,7 @@ static const int bluePin = A2;
 // Toggle Switch
 static const int togglePin = 13;
 
+/** @brief Open Serial. */
 void setup(void)
 {
   Serial.begin(115200);
@@ -60,6 +71,7 @@ void setup(void)
   */
 }
 
+/** @brief Empty for now. */
 void loop(void)
 {
 }

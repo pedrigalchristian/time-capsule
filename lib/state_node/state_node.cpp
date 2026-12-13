@@ -1,3 +1,7 @@
+/**
+ * @file state_node.cpp
+ * @brief Implementation of StateNode.
+ */
 #include <state_node.h> // #include "state_node.h"
 
 /**

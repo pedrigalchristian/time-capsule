@@ -1,3 +1,10 @@
+/**
+ * @file subsystem.cpp
+ * @brief Implementation of Subsystem.
+ *
+ * @warning CyclicLogic() loops with `i <= numberOfComponents`, which reads
+ *          one slot past the last registered component.
+ */
 #include "subsystem.h"
 
 bool Subsystem::registerComponent(Component& component)
