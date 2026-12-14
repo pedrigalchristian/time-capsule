@@ -42,3 +42,11 @@ Thumbs.db
 
 # Zip Files
 *.zip
+
+# Personal audio recordings (kept locally, never committed)
+*.mp3
+*.wav
+*.m4a
+*.aac
+*.ogg
+*.flac
