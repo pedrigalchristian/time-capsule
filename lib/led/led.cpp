@@ -5,7 +5,7 @@
 #include "led.h"
 
 /** @brief Build the table behind COLOR_MAP. */
-static std::map<Color, Rgb> createColorMap() {
+std::map<Color, Rgb> createColorMap() {
     std::map<Color, Rgb> colors;
 
     colors.insert(std::make_pair(Color::Red,    Rgb(255, 0, 0)));
@@ -19,31 +19,32 @@ static std::map<Color, Rgb> createColorMap() {
     return colors;
 }
 
-const std::map<Color, Rgb> COLOR_MAP = createColorMap();
+const std::map<Color, Rgb> Led::ColorMap = createColorMap();
 
 Led::Led()
-{
-    this->red = 0;
-    this->green = 0;
-    this->blue = 0;
-}
+    : red(0), green(0), blue(0)
+{}
+
 Led::Led(uint8_t red, uint8_t green, uint8_t blue)
-{
-    this->red = red;
-    this->green = green;
-    this->blue = blue;
-}
+    : red(red), green(green), blue(blue)
+{}
 
 Led::Led(Rgb rgb)
-{
-    this->red = rgb.Red;
-    this->green = rgb.Green;
-    this->blue = rgb.Blue;
-}
+    : red(rgb.Red), green(rgb.Green), blue(rgb.Blue)
+{}
+
+Led::Led(Color color) 
+    : Led(ColorMap.find(color)->second)
+{}
 
 void Led::setColor(Rgb rgb)
 {
     this->red = rgb.Red;
     this->green = rgb.Green;
     this->blue = rgb.Blue;
+}
+
+void Led::setColor(Color color)
+{
+    setColor(ColorMap.find(color)->second);
 }
