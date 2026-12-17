@@ -15,6 +15,7 @@ std::map<Color, Rgb> createColorMap() {
     colors.insert(std::make_pair(Color::Yellow, Rgb(255, 255, 0)));
     colors.insert(std::make_pair(Color::Purple, Rgb(128, 0, 128)));
     colors.insert(std::make_pair(Color::White,  Rgb(255, 255, 255)));
+    colors.insert(std::make_pair(Color::Off,   Rgb(0, 0, 0)));
 
     return colors;
 }

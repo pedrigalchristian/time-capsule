@@ -34,7 +34,8 @@ enum class Color
     Green,
     Blue,
     Purple,
-    White
+    White,
+    Off
 };
 
 /**
