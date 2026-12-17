@@ -18,8 +18,8 @@ class CyclicFB {
         std::string name;           ///< Name used in logs and displays.
         bool error = false;         ///< Set when the block has faulted.
         /** @brief Work done on every cycle. */
-        virtual void CyclicLogic();
+        virtual void CyclicLogic() {}
         /** @brief One-time set-up before the first cycle. */
-        virtual void Initialize();
+        virtual void Initialize() {}
 };
 #endif

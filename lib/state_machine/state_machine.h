@@ -6,9 +6,6 @@
  * has a virtual hook that subclasses override; the default hooks advance
  * straight through to EXECUTE.
  *
- * @warning Initialize() is declared but not defined yet, so linking fails
- *          until an implementation is added.
- *
  * @author Christian Pedrigal
  */
 #pragma once
@@ -18,6 +15,7 @@
 #include <StandardCplusplus.h>
 #include <string>
 #include "cyclicfb.h"
+#include "microcontroller.h"
 
 /** @brief Operating modes (placeholders). */
 enum class modeType {
@@ -39,30 +37,30 @@ enum class stateType {
 /** @brief A mode with an optional display name. */
 class Mode 
 {
-    private:
-        modeType type;
+private:
+    modeType type;
 
-    public:
+public:
 
-        Mode(modeType type);
+    Mode(modeType type);
 
-        Mode(modeType type, std::string name);
+    Mode(modeType type, std::string name);
 
-        std::string name;
+    std::string name;
 };
 
 /** @brief A state with an optional display name. */
 class State 
 {
-    public:
+public:
 
-        stateType type;
+    stateType type;
 
-        State(stateType type);
+    State(stateType type);
 
-        State(stateType type, std::string name);
+    State(stateType type, std::string name);
 
-        std::string name;
+    std::string name;
 };
 
 /**
@@ -73,53 +71,75 @@ class State
  */
 class StateMachine : public CyclicFB
 {
-    private:
+private:
 
-        // Modes
-        modeType currentMode = modeType::Mode1;
-        modeType requestedMode = modeType::Mode1;
+    // Modes
+    modeType currentMode = modeType::Mode1;
+    modeType requestedMode = modeType::Mode1;
 
-        // States
-        // TODO: Use State class instead of stateType enum for
-        // more generalization
-        stateType currentState = stateType::STOP;
-        stateType requestedState = stateType::STOP;
+    // States
+    // TODO: Use State class instead of stateType enum for
+    // more generalization
+    stateType currentState = stateType::STOP;
+    stateType requestedState = stateType::STOP;
 
-        // Other
-        /** @brief Run the current state's hook and move on if allowed. */
-        void updateState();
-        
-    protected:
+    // Other
+    /** @brief Run the current state's hook and move on if allowed. */
+    void updateState();
 
-        /// Set by RESETTING/STARTING hooks when their work is finished.
-        bool _TaskComplete = false;
+    StateMachine* parentStateMachine = nullptr;
+    
+protected:
 
-        /** @brief STOP hook; default requests RESETTING. */
-        virtual void Stopped();
-        /** @brief RESETTING hook; default finishes immediately. */
-        virtual void Resetting();
-        /** @brief READY hook; default requests STARTING. */
-        virtual void Ready();
-        /** @brief STARTING hook; default finishes immediately. */
-        virtual void Starting();
-        /** @brief EXECUTE hook; the machine's main work. */
-        virtual void Execute();
+    /// Set by RESETTING/STARTING hooks when their work is finished.
+    bool _TaskComplete = false;
 
-    public:
+    /** @brief STOP hook; default requests RESETTING. */
+    virtual void Stopped();
+    /** @brief RESETTING hook; default finishes immediately. */
+    virtual void Resetting();
+    /** @brief READY hook; default requests STARTING. */
+    virtual void Ready();
+    /** @brief STARTING hook; default finishes immediately. */
+    virtual void Starting();
+    /** @brief EXECUTE hook; the machine's main work. */
+    virtual void Execute();
 
-        virtual ~StateMachine() = default;
+public:
 
-        // Initialize
-        bool initComplete = false;
+    virtual ~StateMachine() = default;
 
-        // Change State
-        /** @brief Request a transition to `state`. */
-        void changeState(stateType state);
+    void registerParent(StateMachine* stateMachine);
 
-        // Override
-        void CyclicLogic() override;
-        void Initialize() override;
+    // Initialize
+    bool initComplete = false;
 
+    // Change State
+    /** @brief Request a transition to `state`. */
+    void changeState(stateType state);
+
+    // Override
+    void CyclicLogic() override;
+    void Initialize() override;
+
+};
+
+/**
+ * @brief A state machine that has a Microcontroller to use or pass on.
+ *
+ * Starts on a NullBoard, which ignores writes, unless it is given a board.
+ */
+class HardwareStateMachine : public StateMachine
+{
+protected:
+    Microcontroller* board; ///< Never null.
+
+public:
+    HardwareStateMachine();
+    explicit HardwareStateMachine(Microcontroller& board);
+
+    /** @brief Use this board from now on. Call before Initialize(). */
+    virtual void setMicrocontroller(Microcontroller& board);
 };
 
 #endif

@@ -18,23 +18,33 @@ constexpr int MAX_NUMBER_OF_COMPONENTS = 10;
  * @brief Groups up to MAX_NUMBER_OF_COMPONENTS components under one state
  *        machine and runs them every cycle.
  */
-class Subsystem: public StateMachine
+class Subsystem: public HardwareStateMachine
 {
-    private:
-        // TODO: Convert this to a vector instead
-        Component* components[MAX_NUMBER_OF_COMPONENTS];
-        int numberOfComponents = 0;
+private:
+    // TODO: Convert this to a vector instead
+    Component* components[MAX_NUMBER_OF_COMPONENTS];
+    int numberOfComponents = 0;
 
-    public:
-        /**
-         * @brief Add a component and make this subsystem its parent.
-         * @return false if the list is already full
-         */
-        bool registerComponent(Component&);
+public:
+    
+    /** @brief A subsystem with no board yet; assign one before Initialize(). */
+    Subsystem() {}
+    explicit Subsystem(Microcontroller& board);
 
-        /** @brief Run each component's cycle, then this state machine's. */
-        void CyclicLogic() override;
-        void Initialize() override;
+    /**
+     * @brief Add a component, make this subsystem its parent, and give it
+     *        this subsystem's board.
+     * @return false if the list is already full
+     */
+    bool registerComponent(Component&);
+
+    /** @brief Use this board, and pass it on to every registered component. */
+    void setMicrocontroller(Microcontroller& newBoard) override;
+
+    /** @brief Run each component's cycle, then this state machine's. */
+    void CyclicLogic() override;
+    /** @brief Initialize each component, then this state machine. */
+    void Initialize() override;
 };
 
 #endif

@@ -21,20 +21,17 @@ std::map<Color, Rgb> createColorMap() {
 
 const std::map<Color, Rgb> Led::ColorMap = createColorMap();
 
-Led::Led()
-    : red(0), green(0), blue(0)
+Led::Led(uint8_t redPin, uint8_t greenPin, uint8_t bluePin)
+    : Led(redPin, greenPin, bluePin, Rgb(0, 0, 0))
 {}
 
-Led::Led(uint8_t red, uint8_t green, uint8_t blue)
-    : red(red), green(green), blue(blue)
+Led::Led(uint8_t redPin, uint8_t greenPin, uint8_t bluePin, Rgb rgb)
+    : redPin(redPin), greenPin(greenPin), bluePin(bluePin),
+      red(rgb.Red), green(rgb.Green), blue(rgb.Blue)
 {}
 
-Led::Led(Rgb rgb)
-    : red(rgb.Red), green(rgb.Green), blue(rgb.Blue)
-{}
-
-Led::Led(Color color) 
-    : Led(ColorMap.find(color)->second)
+Led::Led(uint8_t redPin, uint8_t greenPin, uint8_t bluePin, Color color)
+    : Led(redPin, greenPin, bluePin, ColorMap.find(color)->second)
 {}
 
 void Led::setColor(Rgb rgb)
@@ -47,4 +44,18 @@ void Led::setColor(Rgb rgb)
 void Led::setColor(Color color)
 {
     setColor(ColorMap.find(color)->second);
+}
+
+void Led::Initialize()
+{
+    board->configurePin(redPin, PinDirection::Output);
+    board->configurePin(greenPin, PinDirection::Output);
+    board->configurePin(bluePin, PinDirection::Output);
+}
+
+void Led::CyclicLogic()
+{
+    board->writePwm(redPin, red);
+    board->writePwm(greenPin, green);
+    board->writePwm(bluePin, blue);
 }

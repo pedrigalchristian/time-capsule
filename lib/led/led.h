@@ -12,6 +12,7 @@
 #include <map>
 #include <utility.h>
 #include "component.h"
+#include "microcontroller.h"
 
 // LED Object
 /** @brief An 8-bit red, green, blue triple. */
@@ -37,22 +38,21 @@ enum class Color
 };
 
 /**
- * @brief The color an RGB LED should show.
+ * @brief An RGB LED on three PWM pins.
  *
- * Holds the target values only; writing them to pins is left to the caller.
+ * setColor() stores the target color; CyclicLogic() writes it to the pins.
  */
-class Led : public Component
+class Led : public HardwareComponent
 {
     public:
-        // Default Constructor
-        Led();
-        // Constructor with inputs
-        Led(uint8_t red, uint8_t green, uint8_t blue);
+        /** @brief An LED on the given PWM pins, starting off. */
+        explicit Led(uint8_t redPin, uint8_t greenPin, uint8_t bluePin);
 
-        // Constructor with inputs
-        Led(Color color);
+        /** @brief An LED on the given PWM pins, starting at an RGB value. */
+        explicit Led(uint8_t redPin, uint8_t greenPin, uint8_t bluePin, Rgb rgb);
 
-        Led(Rgb rgb);
+        /** @brief An LED on the given PWM pins, starting at a named color. */
+        explicit Led(uint8_t redPin, uint8_t greenPin, uint8_t bluePin, Color color);
 
         // Setters
         /** @brief Copy a color into red/green/blue. */
@@ -60,7 +60,19 @@ class Led : public Component
 
         void setColor(Color color);
 
+        /** @brief Configure the three pins as outputs. */
+        void Initialize() override;
+
+        /** @brief Write the current color to the pins. */
+        void CyclicLogic() override;
+
     private:
+        // Pin numbers
+        uint8_t redPin;
+        uint8_t greenPin;
+        uint8_t bluePin;
+
+        // PWM values (0-255)
         uint8_t red;
         uint8_t green;
         uint8_t blue;  

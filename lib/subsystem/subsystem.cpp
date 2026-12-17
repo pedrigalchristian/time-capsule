@@ -1,11 +1,10 @@
 /**
  * @file subsystem.cpp
  * @brief Implementation of Subsystem.
- *
- * @warning CyclicLogic() loops with `i <= numberOfComponents`, which reads
- *          one slot past the last registered component.
  */
 #include "subsystem.h"
+
+Subsystem::Subsystem(Microcontroller& board) : HardwareStateMachine(board) {}
 
 bool Subsystem::registerComponent(Component& component)
 {
@@ -16,20 +15,42 @@ bool Subsystem::registerComponent(Component& component)
     // Add to list and increment number of components
     components[numberOfComponents] = &component;
     component.registerParent(this);
+    component.setMicrocontroller(*board);
 
     numberOfComponents++;
 
     return true;
 }
 
+void Subsystem::setMicrocontroller(Microcontroller& newBoard)
+{
+    HardwareStateMachine::setMicrocontroller(newBoard);
+
+    // Pass the board on to components that are already registered
+    for (int i = 0; i < numberOfComponents; i++)
+    {
+        components[i]->setMicrocontroller(newBoard);
+    }
+}
+
 void Subsystem::CyclicLogic(){
 
     // Call components' CyclicLogic()
-    for (int i = 0; i <= numberOfComponents; i++)
+    for (int i = 0; i < numberOfComponents; i++)
     {
         components[i]->CyclicLogic();
-
-        // Call parent CyclicLogic
-        StateMachine::CyclicLogic();
     }
-};
+
+    // Call parent CyclicLogic
+    StateMachine::CyclicLogic();
+}
+
+void Subsystem::Initialize()
+{
+    for (int i = 0; i < numberOfComponents; i++)
+    {
+        components[i]->Initialize();
+    }
+
+    StateMachine::Initialize();
+}

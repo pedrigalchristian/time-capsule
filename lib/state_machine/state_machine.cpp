@@ -12,6 +12,11 @@ Mode::Mode(modeType type) : type(type) {}
 
 Mode::Mode(modeType type, std::string name) : type(type), name(name) {};
 
+void StateMachine::registerParent(StateMachine* stateMachine)
+{
+    parentStateMachine = stateMachine;
+}
+
 void StateMachine::updateState()
 {
 /*
@@ -28,6 +33,7 @@ switch(StateMachine::currentState) {
 
         // LATER: Add check if no components are failed
         if (requestedState == stateType::RESETTING) {
+            _TaskComplete = false;
             currentState = stateType::RESETTING;
         }
         break;
@@ -49,6 +55,7 @@ switch(StateMachine::currentState) {
 
         // TODO: Add check if no components are failed
         if (requestedState == stateType::STARTING) {
+            _TaskComplete = false;
             currentState = stateType::STARTING;
         }
         break;
@@ -95,3 +102,19 @@ void StateMachine::CyclicLogic()
     updateState();
 }
 
+
+void StateMachine::Execute() {}
+
+void StateMachine::Initialize() {}
+
+/// Shared by every state machine that has no board assigned yet.
+static NullBoard nullBoard;
+
+HardwareStateMachine::HardwareStateMachine() : board(&nullBoard) {}
+
+HardwareStateMachine::HardwareStateMachine(Microcontroller& board) : board(&board) {}
+
+void HardwareStateMachine::setMicrocontroller(Microcontroller& board) 
+{
+    this->board = &board;
+}
