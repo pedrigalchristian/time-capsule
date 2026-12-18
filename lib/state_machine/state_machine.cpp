@@ -76,6 +76,12 @@ switch(StateMachine::currentState) {
         Execute(); 
         break;
 }
+
+if (requestedState == stateType::STOP) {
+    _TaskComplete = false;
+    currentState = stateType::STOP;
+}
+
 }
 
 void StateMachine::changeState(stateType state){

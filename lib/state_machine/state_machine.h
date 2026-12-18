@@ -118,6 +118,9 @@ public:
     /** @brief Request a transition to `state`. */
     void changeState(stateType state);
 
+    /** @brief The state that the next CyclicLogic() call will run. */
+    stateType getCurrentState() const { return currentState; }
+
     // Override
     void CyclicLogic() override;
     void Initialize() override;

@@ -16,6 +16,7 @@ See also: [Where C++ variables get their values](cpp-variable-initialization.md)
 6. [Hardware](#6-hardware)
 7. [Error message lookup](#7-error-message-lookup)
 8. [Putting it together](#8-putting-it-together)
+9. [Where to look things up](#9-where-to-look-things-up)
 
 ---
 
@@ -109,6 +110,9 @@ Rgb(uint8_t red, uint8_t green, uint8_t blue)
     : Red(red), Green(green), Blue(blue) {}
 ```
 
+The member is **outside** the parentheses, and its value is **inside**: `member(value)`.
+In `redPin(redPin)`, the outside is the member and the inside is the parameter.
+
 It is required for references, `const` members, and parent classes without a
 default constructor. Members are initialized in the order the class declares them,
 whatever order the list uses.
@@ -166,6 +170,36 @@ It does, automatically. `HardwareComponent` has a default constructor (one with 
 arguments), so C++ calls it for you. You only have to write the call when the parent's
 constructor needs arguments, or to choose one that takes them, as `Subsystem` does with
 `HardwareStateMachine(board)`.
+
+### How does a child class build its parent?
+
+Every child object has a complete parent part inside it, which is built first. Naming
+the parent in the initializer list chooses **which** of its constructors to use:
+
+```cpp
+AudioTimeCapsule::AudioTimeCapsule(Microcontroller& board, uint8_t redPin, uint8_t greenPin, uint8_t bluePin)
+    : Subsystem(board),                 // builds the parent part
+      led(redPin, greenPin, bluePin)    // then this class's own member
+{}
+```
+
+`Subsystem(board)` doesn't create a separate object. Each class passes the board up until
+it reaches the one that stores it:
+
+```
+AudioTimeCapsule(board, pins)
+└── Subsystem(board)
+    └── HardwareStateMachine(board)
+        └── board(&board)              <- stored here
+```
+
+The parts are finished from the top of the family down: `HardwareStateMachine`,
+`Subsystem`, `led`, then `AudioTimeCapsule`'s own `{}` body.
+
+**Forgetting it can fail silently.** `Subsystem` also has a constructor with no
+arguments, so without `Subsystem(board)` the code still compiles. C++ calls
+`Subsystem()` instead, the board is ignored, and the subsystem stays on the `NullBoard`
+until something assigns a real one.
 
 ### Can one constructor call another?
 
@@ -233,6 +267,37 @@ values in constructors, and do the lookups in `setup()`.
 
 A private member is still stored inside the child object. The child just can't
 access it directly.
+
+### Why aren't constructors inherited?
+
+A child inherits what its parent **has and can do**: its data and functions. A
+constructor is different, because it describes how to build one specific class.
+`Subsystem(board)` can't know about the `led` that `AudioTimeCapsule` adds:
+
+```
+AudioTimeCapsule
+├── Subsystem part   <- Subsystem's constructor builds this
+└── led              <- only AudioTimeCapsule knows this exists
+```
+
+So the child declares its own constructor, and reuses the parent's by calling it:
+
+```cpp
+AudioTimeCapsule::AudioTimeCapsule(Microcontroller& board, uint8_t redPin, uint8_t greenPin, uint8_t bluePin)
+    : Subsystem(board),                 // builds the Subsystem part
+      led(redPin, greenPin, bluePin)    // builds the part this class adds
+{}
+```
+
+If the child adds nothing that needs arguments, you can ask for the parent's
+constructors instead (C++11):
+
+```cpp
+class Lights : public Subsystem {
+public:
+    using Subsystem::Subsystem;   // allows Lights lights(nano);
+};
+```
 
 ### Why `class Led : public HardwareComponent` and not `: protected`?
 
@@ -322,9 +387,10 @@ void writeDigital(uint8_t pin, bool high) override;      // ArduinoNano
 
 `override` turns a mismatch into a compile error on that line.
 
-### Why do I get "inherited member is not allowed" on `Led::Initialize()`?
+### Why do I get "inherited member is not allowed"?
 
-`led.cpp` defines `Led::Initialize()`, but `led.h` doesn't declare it. `Led` inherits
+The `.cpp` defines a function that the class only inherits. For example, `led.cpp`
+defines `Led::Initialize()`, but `led.h` doesn't declare it. `Led` inherits
 an `Initialize()` from `CyclicFB`, but inheriting a function only lets you *use* the
 parent's version. To give `Led` its own version, declare it in `Led` too:
 
@@ -336,7 +402,61 @@ void Initialize() override;
 void Led::Initialize() { ... }
 ```
 
-`override` goes only in the header. The same applies to `CyclicLogic()`.
+`override` goes only in the header. The same applies to every inherited function you
+replace, such as `CyclicLogic()` or the state hooks:
+
+```cpp
+// AudioTimeCapsule.h
+void Stopped() override;
+
+// AudioTimeCapsule.cpp
+void AudioTimeCapsule::Stopped() { ... }
+```
+
+An override **replaces** the parent's version. If you still need what the parent does,
+call it yourself:
+
+```cpp
+void AudioTimeCapsule::Initialize()
+{
+    registerComponent(led);
+    Subsystem::Initialize();   // still initializes the registered components
+}
+```
+
+### What does `const` mean after a function's parentheses?
+
+It promises that the function won't change the object it is called on:
+
+```cpp
+stateType getCurrentState() const { return currentState; }
+```
+
+Changing a member inside it is a compile error. It also lets the function be called on a
+`const` object or through a `const` reference:
+
+```cpp
+void report(const AudioTimeCapsule& audio)
+{
+    audio.getCurrentState();               // OK: a const function
+    audio.changeState(stateType::STOP);    // error: it might change audio
+}
+```
+
+`const` applies to different things depending on where it is:
+
+| Code | What can't change |
+|---|---|
+| `stateType getCurrentState() const` | The object, while this function runs |
+| `const std::map<Color, Rgb> ColorMap` | The variable |
+| `static const std::map<Color, Rgb> ColorMap` | The variable, and all objects share one copy |
+| `const Rgb* color` | The `Rgb`, when reached through this pointer |
+
+`static` and `const` are separate ideas: `static` is about **how many** exist, and `const`
+is about **whether it can change**. A `static` member function can't have the trailing
+`const`, because it isn't called on an object.
+
+Use it on every function that only reads. Write it in both the `.h` and the `.cpp`.
 
 ### Why doesn't `Microcontroller` have a constructor and destructor?
 
@@ -643,6 +763,31 @@ of them. This is why the interface function is called `writePwm`.
 The ATmega328 has 2 KB of RAM, and a map allocates heap memory for every entry. A
 `switch` gives the same result without it, and has no initialization order problem.
 
+### How does `stateName()` work, and what is `F()`?
+
+It turns a state into text, because `Serial.print()` can't print an `enum class`:
+
+```cpp
+const __FlashStringHelper* stateName(stateType state)
+{
+    switch (state) {
+        case stateType::STOP: return F("STOP");
+        // ... one line per state
+    }
+    return F("UNKNOWN");
+}
+```
+
+- **`switch` with `return`:** picks the line that matches. `return` leaves the function, so
+  no `break` is needed. `UNKNOWN` is a fallback that should never be reached.
+- **`F("STOP")`:** keeps the text in flash (30 KB) instead of copying it to RAM (2 KB).
+- **`const __FlashStringHelper*`:** what `F()` returns: a pointer to read-only text in flash.
+  The special type tells `Serial.print()` to read from flash, which needs different
+  instructions from RAM.
+
+`F()` and `__FlashStringHelper` come from Arduino, so this function belongs in the sketch
+and not in `state_machine.h`.
+
 ---
 
 ## 7. Error message lookup
@@ -655,6 +800,7 @@ The ATmega328 has 2 KB of RAM, and a map allocates heap memory for every entry. 
 | `no default constructor exists for class "..."` | The parent's constructor needs arguments, and the child doesn't pass them | Call it in the initializer list, such as `: HardwareStateMachine(board)` |
 | `ColorMap` not found inside a function | Missing `Led::` before the function name | Write `void Led::setColor(...)` |
 | `inherited member is not allowed` | The `.cpp` defines an inherited function that the child class doesn't declare | Declare it in the child's header with `override` |
+| `no instance of constructor ... matches the argument list` | The class has no constructor with those parameters. A parent's constructors aren't inherited. | Declare one in the child that calls the parent's |
 | `cannot declare variable ... to be of abstract type` | A pure virtual function isn't implemented, or its parameters don't match | Match the parent's signature and add `override` |
 | `'stateMachine' does not name a type` | Misspelled type name, or a missing `#include`. C++ is case-sensitive. | Match the class name exactly: `StateMachine` |
 | `undefined reference to Led::...` | Declared in the header but never defined | Add the definition in the `.cpp` |
@@ -769,3 +915,38 @@ void loop()
     lights.CyclicLogic();
 }
 ```
+
+---
+
+## 9. Where to look things up
+
+### Where is something like `F()` or `millis()` defined?
+
+In VS Code, hold **Cmd** and click the name, or press **F12**, to jump to its definition.
+The Arduino source code is already on your computer:
+
+```
+~/.platformio/packages/framework-arduino-avr/cores/arduino/
+├── WString.h   F() and __FlashStringHelper
+├── Print.h     the print() functions
+└── wiring.c    millis() and delay()
+```
+
+### Which documentation should I use?
+
+| Question | Where |
+|---|---|
+| How do I use an Arduino function? | [Arduino language reference](https://docs.arduino.cc/language-reference/) |
+| How does it work inside? | [ArduinoCore-avr source code](https://github.com/arduino/ArduinoCore-avr) |
+| How do flash, RAM and interrupts work on AVR? | [avr-libc manual](https://avrdudes.github.io/avr-libc/avr-libc-user-manual/) |
+| What can the chip do (timers, PWM, pins)? | The ATmega328P datasheet from Microchip |
+| Is it standard C++? | [cppreference.com](https://en.cppreference.com) |
+
+### How do I tell whether something is C++ or Arduino?
+
+- **Search for it on cppreference.** `const`, `switch` and `std::map` are there. `F()`,
+  `millis()` and `Serial` aren't, so they come from Arduino.
+- **Check whether it needs `<Arduino.h>`.** If it does, it belongs in `ArduinoNano` or the
+  sketch, not in classes such as `Led` or `StateMachine`.
+- **Names that start with two underscores,** such as `__FlashStringHelper`, are reserved for
+  compilers and libraries. Don't create your own.
