@@ -1,6 +1,8 @@
 #include "AudioTimeCapsule.h"
 #include <Arduino.h> // Fix get rid of delay
 
+using namespace plf;
+
 
 AudioTimeCapsule::AudioTimeCapsule(Microcontroller& board, uint8_t redPin, uint8_t greenPin, uint8_t bluePin)
     : Subsystem(board),

@@ -30,17 +30,13 @@ The controller is an Arduino Nano (ATmega328). The firmware is a two-state
 .
 ├── platformio.ini          # One environment per src/main-*.cpp
 ├── include/dates.hpp       # Recording date of each private track
-├── lib/                    # In-progress component framework (see below)
-│   ├── cyclicfb/           # CyclicFB: Initialize() + CyclicLogic() interface
-│   ├── state_machine/      # PackML-style STOP/RESETTING/READY/STARTING/EXECUTE
-│   ├── subsystem/          # State machine that scans its components
-│   ├── component/          # Device owned by a subsystem
-│   ├── led/                # RGB color table and Led value class
+├── lib/
+│   ├── AudioTimeCapsule/   # This project's subsystem, built on packml-lite-framework
 │   └── state_node/         # Named state (shared with 3d-pacman)
 ├── src/
 │   ├── main-main.cpp       # Final firmware (OLED, encoder, LED, sound board)
 │   ├── main-main2.cpp      # Earlier firmware without the OLED
-│   ├── main-main3.cpp      # Rewrite on the lib/ framework (in progress)
+│   ├── main-main3.cpp      # Rewrite on packml-lite-framework (in progress)
 │   └── main-*.cpp          # Hardware tests (blink, rgb, encoder, OLED, pins)
 ├── kicad_time_capsule/     # KiCad schematic, PCB, and custom footprints
 ├── rename-files.sh         # Number the recordings 00001.m4a, ... by date
@@ -61,7 +57,8 @@ pio device monitor -b 115200
 |---|---|
 | `main` | Final firmware |
 | `main2` | Firmware without the OLED |
-| `main3` | Rewrite on the `lib/` framework (in progress; does not link yet) |
+| `main3` | Rewrite on packml-lite-framework (in progress) |
+| `simple-state-machine` | Steps through every state, with an LED color for each |
 | `blink`, `hello`, `rgb`, `test-pins`, `test` | Board, LED, and pin tests |
 | `encoder`, `encoder2` | Rotary encoder tests (hand-written and library) |
 | `oled-display`, `oled-display2` | OLED tests (Adafruit and SSD1306Ascii libraries) |

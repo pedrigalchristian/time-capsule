@@ -5,7 +5,7 @@
  *
  * Prints the current state over Serial once per cycle.
  */
-#include "arduino_nano.h"
+#include <plf/arduino_nano.h>
 #include "AudioTimeCapsule.h"
 
 /// Print a label, a value, and a delimiter on one Serial line.
@@ -18,18 +18,18 @@
 #define GREEN_PIN A0
 #define BLUE_PIN A2
 
-ArduinoNano nano = ArduinoNano();
+plf::ArduinoNano nano = plf::ArduinoNano();
 AudioTimeCapsule audio = AudioTimeCapsule(nano, RED_PIN, GREEN_PIN, BLUE_PIN);
 
 /** @brief The printable name of a state. */
-const __FlashStringHelper* stateName(stateType state)
+const __FlashStringHelper* stateName(plf::stateType state)
 {
     switch (state) {
-        case stateType::STOP:      return F("STOP");
-        case stateType::RESETTING: return F("RESETTING");
-        case stateType::READY:     return F("READY");
-        case stateType::STARTING:  return F("STARTING");
-        case stateType::EXECUTE:   return F("EXECUTE");
+        case plf::stateType::STOP:      return F("STOP");
+        case plf::stateType::RESETTING: return F("RESETTING");
+        case plf::stateType::READY:     return F("READY");
+        case plf::stateType::STARTING:  return F("STARTING");
+        case plf::stateType::EXECUTE:   return F("EXECUTE");
     }
     return F("UNKNOWN");
 }
