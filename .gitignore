@@ -50,3 +50,6 @@ Thumbs.db
 *.aac
 *.ogg
 *.flac
+
+# Personal notes
+TODO.md
