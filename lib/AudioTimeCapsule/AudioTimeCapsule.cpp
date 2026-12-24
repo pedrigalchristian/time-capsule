@@ -1,13 +1,14 @@
 #include "AudioTimeCapsule.h"
-#include <Arduino.h> // Fix get rid of delay
 
 using namespace plf;
 
+/// How long each state shows its color before moving on.
+static constexpr uint32_t STATE_DURATION_MS = 1000;
 
 AudioTimeCapsule::AudioTimeCapsule(Microcontroller& board, uint8_t redPin, uint8_t greenPin, uint8_t bluePin)
     : Subsystem(board),
       led(redPin, greenPin, bluePin)
-    {};
+    {}
 
 void AudioTimeCapsule::Initialize()
 {
@@ -17,51 +18,42 @@ void AudioTimeCapsule::Initialize()
     Subsystem::Initialize();
 }
 
-void AudioTimeCapsule::Stopped() 
+void AudioTimeCapsule::Stopped()
 {
-
     led.setColor(Color::Red);
-    delay(1000);
 
-    changeState(stateType::RESETTING);
+    if (timeInState() >= STATE_DURATION_MS)
+        changeState(stateType::RESETTING);
 }
 
-void AudioTimeCapsule::Resetting() 
+void AudioTimeCapsule::Resetting()
 {
-
     led.setColor(Color::Blue);
-    delay(1000);
 
-    _TaskComplete = true;
+    if (timeInState() >= STATE_DURATION_MS)
+        _TaskComplete = true;
 }
 
-void AudioTimeCapsule::Ready() 
+void AudioTimeCapsule::Ready()
 {
-
     led.setColor(Color::Green);
-    delay(1000);
 
-    changeState(stateType::STARTING);
+    if (timeInState() >= STATE_DURATION_MS)
+        changeState(stateType::STARTING);
 }
 
-void AudioTimeCapsule::Starting() 
+void AudioTimeCapsule::Starting()
 {
-
     led.setColor(Color::White);
-    delay(1000);
 
-    _TaskComplete = true;
+    if (timeInState() >= STATE_DURATION_MS)
+        _TaskComplete = true;
 }
 
-void AudioTimeCapsule::Execute() 
+void AudioTimeCapsule::Execute()
 {
-
     led.setColor(Color::Off);
-    delay(1000);
 
-    changeState(stateType::STOP);
+    if (timeInState() >= STATE_DURATION_MS)
+        changeState(stateType::STOP);
 }
-
-
-
-

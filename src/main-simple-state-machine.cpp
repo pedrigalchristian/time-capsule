@@ -3,7 +3,7 @@
  * @brief Step through every state, with an LED color for each one
  *        (PlatformIO env: simple-state-machine).
  *
- * Prints the current state over Serial once per cycle.
+ * Prints the state over Serial each time it changes.
  */
 #include <plf/arduino_nano.h>
 #include "AudioTimeCapsule.h"
@@ -42,6 +42,12 @@ void setup()
 
 void loop()
 {
-    printt("State: ", stateName(audio.getCurrentState()), "\n");
     audio.CyclicLogic();
+
+    // The loop no longer waits, so print only when the state changes
+    static plf::stateType lastState = audio.getCurrentState();
+    if (audio.getCurrentState() != lastState) {
+        lastState = audio.getCurrentState();
+        printt("State: ", stateName(lastState), "\n");
+    }
 }
